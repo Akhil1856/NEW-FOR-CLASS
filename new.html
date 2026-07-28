@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Portal</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            transition: background 0.5s ease;
+        }
+        .card {
+            background-color: #1e293b;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 400px;
+            border: 1px solid #334155;
+        }
+        h1 {
+            color: #38bdf8;
+            margin-bottom: 5px;
+            transition: color 0.3s;
+        }
+        #greeting {
+            font-size: 0.95rem;
+            color: #e2e8f0;
+            font-weight: bold;
+            margin-bottom: 20px;
+            min-height: 20px;
+        }
+        p { color: #94a3b8; margin-bottom: 25px; }
+        .btn {
+            display: inline-block;
+            background-color: #3b82f6;
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+        .btn:hover {
+            background-color: #2563eb;
+            transform: scale(1.05);
+        }
+        .theme-panel {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        .dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .dot:hover { transform: scale(1.2); }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1 id="title">Project Portal</h1>
+        <div id="greeting">Loading greeting...</div>
+        <p>This page features client-side JavaScript interactions running purely inside your browser.</p>
+        
+        <a href="manager.html" class="btn">Launch Dashboard →</a>
+
+        <div class="theme-panel">
+            <div class="dot" style="background: #38bdf8;" onclick="changeTheme('#38bdf8', '#0f172a')"></div>
+            <div class="dot" style="background: #ec4899;" onclick="changeTheme('#ec4899', '#1e1b4b')"></div>
+            <div class="dot" style="background: #22c55e;" onclick="changeTheme('#22c55e', '#022c22')"></div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Time-based dynamic greeting
+        const greetingElement = document.getElementById('greeting');
+        const hour = new Date().getHours();
+        if (hour < 12) greetingElement.innerText = "🌅 Good Morning! Ready to code?";
+        else if (hour < 18) greetingElement.innerText = "☀️ Good Afternoon! Operations online.";
+        else greetingElement.innerText = "🌙 Good Evening! Wrapping up commits.";
+
+        // 2. Dynamic theme switching function
+        function changeTheme(accentColor, bgColor) {
+            document.body.style.backgroundColor = bgColor;
+            document.getElementById('title').style.color = accentColor;
+        }
+    </script>
+</body>
+</html>
+

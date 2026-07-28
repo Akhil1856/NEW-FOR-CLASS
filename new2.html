@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #0f172a; color: #f8fafc; margin: 40px; }
+        .container { max-width: 650px; margin: 0 auto; background-color: #1e293b; padding: 30px; border-radius: 12px; border: 1px solid #334155; }
+        h1 { color: #a855f7; margin-top: 0; }
+        
+        .counter-box { background: #111827; padding: 10px 15px; border-radius: 6px; margin-bottom: 20px; font-weight: bold; color: #a855f7; display: inline-block; }
+        
+        .input-group { display: flex; gap: 10px; margin-bottom: 20px; }
+        input { flex: 1; padding: 10px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: white; }
+        .add-btn { background: #a855f7; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+        .add-btn:hover { background: #9333ea; }
+
+        .task-list { list-style: none; padding: 0; }
+        .task-item { display: flex; justify-content: space-between; align-items: center; background-color: #111827; padding: 15px; margin-bottom: 10px; border-radius: 8px; border-left: 4px solid #a855f7; transition: opacity 0.3s; }
+        
+        .status-btn { font-size: 0.85rem; padding: 4px 10px; border-radius: 20px; font-weight: bold; border: none; cursor: pointer; color: white; }
+        .pending { background-color: #ef4444; }
+        .done { background-color: #22c55e; }
+        
+        .back-link { display: inline-block; margin-top: 20px; color: #a855f7; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Control Panel</h1>
+        <p>Manage your real-time actions below.</p>
+        
+        <div class="counter-box">Total Active Workflows: <span id="task-count">2</span></div>
+
+        <div class="input-group">
+            <input type="text" id="task-input" placeholder="Type a new operational task...">
+            <button class="add-btn" onclick="addNewTask()">Add Task</button>
+        </div>
+        
+        <ul class="task-list" id="master-list">
+            <li class="task-item">
+                <span>Review Git pull requests</span>
+                <button class="status-btn pending" onclick="toggleStatus(this)">Pending</button>
+            </li>
+            <li class="task-item">
+                <span>Deploy code online</span>
+                <button class="status-btn done" onclick="toggleStatus(this)">Completed</button>
+            </li>
+        </ul>
+
+        <a href="index.html" class="back-link">← Return to Portal</a>
+    </div>
+
+    <script>
+        // 1. Dynamic Task Status Toggle
+        function toggleStatus(button) {
+            if (button.classList.contains('pending')) {
+                button.classList.remove('pending');
+                button.classList.add('done');
+                button.innerText = 'Completed';
+            } else {
+                button.classList.remove('done');
+                button.classList.add('pending');
+                button.innerText = 'Pending';
+            }
+        }
+
+        // 2. Add New Items into DOM dynamically 
+        function addNewTask() {
+            const input = document.getElementById('task-input');
+            const list = document.getElementById('master-list');
+            
+            if (input.value.trim() === '') return alert('Please enter a task title!');
+
+            // Create list element structure
+            const li = document.createElement('li');
+            li.className = 'task-item';
+            li.innerHTML = `
+                <span>${input.value}</span>
+                <button class="status-btn pending" onclick="toggleStatus(this)">Pending</button>
+            `;
+            
+            list.appendChild(li);
+            input.value = ''; // Reset input
+            updateCount();
+        }
+
+        // 3. Keep the numerical UI tracker accurate
+        function updateCount() {
+            const totalItems = document.querySelectorAll('.task-item').length;
+            document.getElementById('task-count').innerText = totalItems;
+        }
+    </script>
+</body>
+</html>
+
